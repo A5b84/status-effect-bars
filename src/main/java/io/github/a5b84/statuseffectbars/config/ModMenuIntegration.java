@@ -8,6 +8,6 @@ public class ModMenuIntegration implements ModMenuApi {
 
   @Override
   public ConfigScreenFactory<?> getModConfigScreenFactory() {
-    return parent -> AutoConfigClient.getConfigScreen(StatusEffectBarsConfig.class, parent).get();
+    return parent -> AutoConfigClient.getConfigScreen(Config.class, parent).get();
   }
 }

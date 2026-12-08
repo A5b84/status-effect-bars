@@ -1,10 +1,8 @@
 package io.github.a5b84.statuseffectbars.mixin;
 
-import static io.github.a5b84.statuseffectbars.StatusEffectBars.config;
-
 import com.llamalad7.mixinextras.sugar.Local;
-import io.github.a5b84.statuseffectbars.StatusEffectBarRenderer;
-import net.minecraft.client.DeltaTracker;
+import io.github.a5b84.statuseffectbars.StatusEffectBarExtractor;
+import io.github.a5b84.statuseffectbars.StatusEffectBars;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -20,6 +18,10 @@ public abstract class HudMixin {
 
   @Unique private static final int ICON_SIZE = 24;
 
+  @Unique
+  private final StatusEffectBarExtractor barExtractor =
+      new StatusEffectBarExtractor(StatusEffectBars.getConfig());
+
   @Inject(
       method = "extractEffects",
       at =
@@ -30,12 +32,11 @@ public abstract class HudMixin {
               ordinal = 0))
   private void onExtractEffects(
       GuiGraphicsExtractor graphics,
-      DeltaTracker deltaTracker,
       CallbackInfo ci,
       @Local(name = "instance") MobEffectInstance instance,
       @Local(name = "x") int x,
       @Local(name = "y") int y) {
-    StatusEffectBarRenderer.render(
-        graphics, deltaTracker, instance, x, y, ICON_SIZE, ICON_SIZE, config.hudLayout);
+    barExtractor.extract(
+        graphics, instance, x, y, ICON_SIZE, ICON_SIZE, config -> config.hudLayout);
   }
 }

@@ -1,6 +1,10 @@
 # Changelog
 
-## 1.0.12 (Minecraft 26.2+)
+## 1.0.13 (Minecraft 26.4+)
+
+- Updated to 26.4.
+
+## 1.0.12 (Minecraft 26.2-26.3)
 
 - Updated to 26.2.
 

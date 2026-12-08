@@ -1,38 +1,39 @@
 package io.github.a5b84.statuseffectbars;
 
-import static io.github.a5b84.statuseffectbars.StatusEffectBars.config;
-
-import io.github.a5b84.statuseffectbars.config.StatusEffectBarsConfig.LayoutConfig;
-import net.minecraft.client.DeltaTracker;
+import io.github.a5b84.statuseffectbars.config.Config;
+import io.github.a5b84.statuseffectbars.config.Config.LayoutConfig;
+import java.util.function.Function;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
-import org.jetbrains.annotations.Nullable;
 
-public class StatusEffectBarRenderer {
+public class StatusEffectBarExtractor {
+
+  private final Config config;
+
+  public StatusEffectBarExtractor(Config config) {
+    this.config = config;
+  }
 
   @SuppressWarnings("SuspiciousNameCombination")
-  public static void render(
+  public void extract(
       GuiGraphicsExtractor graphics,
-      @Nullable DeltaTracker deltaTracker,
       MobEffectInstance effect,
       int x,
       int y,
       int width,
       int height,
-      LayoutConfig layoutConfig) {
-    // Special cases where the bar is hidden
-
-    if (!layoutConfig.enabled) return;
-
-    if (effect.getDuration() > config.maxRemainingDuration || effect.isInfiniteDuration()) {
-      return; // Too much time remaining
+      Function<Config, LayoutConfig> layoutConfigGetter) {
+    LayoutConfig layoutConfig = layoutConfigGetter.apply(config);
+    if (!layoutConfig.enabled
+        || effect.getDuration() > config.maxRemainingDuration
+        || effect.isInfiniteDuration()) {
+      return;
     }
 
-    MobEffectInstanceDuck duck = (MobEffectInstanceDuck) effect;
-    int age = duck.statusEffectBars_getMaxDuration() - effect.getDuration();
-    if (effect.isAmbient() && age < config.minAmbientAge) {
-      return; // Beacon effect too recent (will probably be refreshed soon)
+    int maxDuration = ((MobEffectInstanceDuck) effect).statusEffectBars_getMaxDuration();
+    if (effect.isAmbient() && maxDuration - effect.getDuration() < config.minAmbientAge) {
+      return;
     }
 
     if (layoutConfig.direction.swapXY) {
@@ -62,10 +63,8 @@ public class StatusEffectBarRenderer {
       endX = tmp;
     }
 
-    float tickDelta = deltaTracker != null ? deltaTracker.getGameTimeDeltaPartialTick(false) : 0;
-    float progress =
-        (effect.getDuration() - tickDelta)
-            / ((MobEffectInstanceDuck) effect).statusEffectBars_getMaxDuration();
+    float tickDelta = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
+    float progress = (effect.getDuration() - tickDelta) / maxDuration;
     middleX = Mth.lerpInt(progress, startX, endX);
 
     startY = layoutConfig.orthogonalOffset;

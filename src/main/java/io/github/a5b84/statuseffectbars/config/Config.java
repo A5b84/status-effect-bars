@@ -2,7 +2,6 @@ package io.github.a5b84.statuseffectbars.config;
 
 import io.github.a5b84.statuseffectbars.StatusEffectBars;
 import me.shedaniel.autoconfig.ConfigData;
-import me.shedaniel.autoconfig.annotation.Config;
 import me.shedaniel.autoconfig.annotation.ConfigEntry.Category;
 import me.shedaniel.autoconfig.annotation.ConfigEntry.ColorPicker;
 import me.shedaniel.autoconfig.annotation.ConfigEntry.Gui.EnumHandler;
@@ -13,8 +12,9 @@ import me.shedaniel.autoconfig.annotation.ConfigEntry.Gui.TransitiveObject;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.level.block.entity.BeaconBlockEntity;
 
-@Config(name = StatusEffectBars.MOD_ID)
-public class StatusEffectBarsConfig implements ConfigData {
+@SuppressWarnings("CanBeFinal")
+@me.shedaniel.autoconfig.annotation.Config(name = StatusEffectBars.MOD_ID)
+public class Config implements ConfigData {
 
   // Color
 

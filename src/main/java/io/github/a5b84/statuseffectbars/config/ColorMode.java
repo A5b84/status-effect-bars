@@ -23,13 +23,13 @@ public enum ColorMode {
             default -> config.neutralForegroundColor;
           });
 
-  private final ToIntBiFunction<StatusEffectBarsConfig, MobEffectInstance> colorProvider;
+  private final ToIntBiFunction<Config, MobEffectInstance> colorProvider;
 
-  ColorMode(ToIntBiFunction<StatusEffectBarsConfig, MobEffectInstance> colorProvider) {
+  ColorMode(ToIntBiFunction<Config, MobEffectInstance> colorProvider) {
     this.colorProvider = colorProvider;
   }
 
-  public int getColor(StatusEffectBarsConfig config, MobEffectInstance effect) {
+  public int getColor(Config config, MobEffectInstance effect) {
     return colorProvider.applyAsInt(config, effect);
   }
 

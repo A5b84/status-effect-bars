@@ -5,6 +5,7 @@ import io.github.a5b84.statuseffectbars.MobEffectInstanceDuck;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -15,11 +16,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class LivingEntityMixin {
 
   @Inject(method = "forceAddEffect", at = @At(value = "TAIL"))
-  private void onSetStatusEffect(
+  private void onForceAddEffect(
       MobEffectInstance newEffect,
       Entity source,
       CallbackInfo ci,
-      @Local(name = "previousEffect") MobEffectInstance previousEffect) {
+      @Nullable @Local(name = "previousEffect") MobEffectInstance previousEffect) {
     if (previousEffect != null && previousEffect.getAmplifier() == newEffect.getAmplifier()) {
       MobEffectInstanceDuck duck = (MobEffectInstanceDuck) newEffect;
       MobEffectInstanceDuck oldDuck = (MobEffectInstanceDuck) previousEffect;
