@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Adds the {@link #maxDuration} attribute used for rendering. */
 @Mixin(MobEffectInstance.class)
-public abstract class MobEffectInstanceMixin implements MobEffectInstanceDuck {
+public class MobEffectInstanceMixin implements MobEffectInstanceDuck {
 
   @Unique private int maxDuration;
   @Shadow private int duration;

@@ -3,6 +3,7 @@
 ## 1.0.13 (Minecraft 26.4+)
 
 - Updated to 26.4.
+- Fixed effect max durations getting reset when changing dimensions (#41).
 
 ## 1.0.12 (Minecraft 26.2-26.3)
 

@@ -3,9 +3,11 @@
 	"package": "io.github.a5b84.statuseffectbars.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"ClientPackerListenerMixin",
 		"EffectsInInventoryMixin",
 		"HudMixin",
 		"LivingEntityMixin",
+		"LocalPlayerMixin",
 		"MobEffectInstanceMixin"
 	],
 	"injectors": {
